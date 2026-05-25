@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  color: #0b0b0b;
+  background:
+    radial-gradient(circle at top left, rgba(167, 243, 208, 0.7), transparent 26%),
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.96), transparent 35%),
+    linear-gradient(180deg, #f8fffc 0%, #eefaf5 100%);
+  overflow-x: hidden;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.glass-soft {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.pill {
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.interactive-btn {
+  transition:
+    transform 0.3s var(--ease-spring),
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.interactive-btn:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 12px 28px rgba(11, 11, 11, 0.1);
+}
+
+.interactive-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.glass-hover {
+  transition:
+    transform 0.48s var(--ease-spring),
+    border-color 0.4s ease,
+    box-shadow 0.48s var(--ease-spring),
+    background-color 0.4s ease;
+}
+
+.glass-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 24px 64px rgba(11, 11, 11, 0.11);
+  background-color: rgba(255, 255, 255, 0.48);
+}
+
+.product-card {
+  transition:
+    transform 0.5s var(--ease-spring),
+    box-shadow 0.5s var(--ease-spring),
+    border-color 0.4s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 30px 72px rgba(11, 11, 11, 0.13);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 0.78s var(--ease-spring),
+    transform 0.88s var(--ease-spring);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translateY(38px) scale(0.985);
+}
+
+.reveal-scale {
+  transform: translateY(22px) scale(0.965);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.hero-banner {
+  animation: heroBannerFloat 5.5s ease-in-out infinite;
+}
+
+.chatbot-float {
+  animation: chatbotFloat 3.8s ease-in-out infinite;
+}
+
+.background-orb {
+  filter: blur(30px);
+  opacity: 0.8;
+}
+
+.background-orb:nth-child(1) {
+  animation: orbMoveOne 12s ease-in-out infinite alternate;
+}
+
+.background-orb:nth-child(2) {
+  animation: orbMoveTwo 14s ease-in-out infinite alternate;
+}
+
+.background-orb:nth-child(3) {
+  animation: orbMoveOne 16s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes heroBannerFloat {
+  0%,
+  100% {
+    transform: rotate(-1.6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-1.1deg) translateY(-5px);
+  }
+}
+
+@keyframes chatbotFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes orbMoveOne {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(22px, -24px, 0) scale(1.08);
+  }
+}
+
+@keyframes orbMoveTwo {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  to {
+    transform: translate3d(-28px, 18px, 0) scale(0.95);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastProgress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
